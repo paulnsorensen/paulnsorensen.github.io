@@ -10,11 +10,12 @@
 </style>
 </head>
 <body>
-<!-- milknado tile image, 1440x1080. The Mikado graph from milknado's web UI,
-     redrawn: a goal on top, prerequisites under it, finished leaves checked
-     off, and `milknado run` working the one ready leaf. Palette and limits
-     from AGENTS.md. -->
-<svg width="1440" height="1080" viewBox="0 0 1440 1080" xmlns="http://www.w3.org/2000/svg">
+<!-- milknado tile image, 320x240 for a small tile. The Mikado graph from
+     milknado's web UI, redrawn: a goal on top, prerequisites under it,
+     finished leaves checked off, and the run working the one ready leaf.
+     The viewBox crops to the graph and the image has no text, because a
+     small tile allows almost none. Palette and limits from AGENTS.md. -->
+<svg width="320" height="240" viewBox="280 202 1040 780" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
       <circle cx="18" cy="18" r="2" fill="#d7e6db" fill-opacity="0.06"/>
@@ -29,11 +30,6 @@
   <rect width="1440" height="1080" fill="#131612"/>
   <rect width="1440" height="1080" fill="url(#dots)"/>
 
-  <!-- the prompt: the only words -->
-  <text x="132" y="268" font-size="112" fill="#7a877e">›</text>
-  <text x="236" y="268" font-size="112" fill="#d7e6db">milknado run</text>
-  <rect x="1046" y="178" width="58" height="104" fill="#7a877e" fill-opacity="0.55"/>
-
   <!-- graph edges: down from the parent, across, down into the child -->
   <g stroke="#7a877e" stroke-opacity="0.42" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 800 478 V 560"/>
@@ -45,10 +41,8 @@
     <path d="M 1000 720 V 672 H 1160 V 720"/>
   </g>
 
-  <!-- the run: prompt, down the left, along the floor, up into the ready leaf -->
-  <path d="M 196 330 V 880 H 800 V 776" stroke="#d7e6db" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="196" cy="880" r="46" fill="#131612" stroke="#d7e6db" stroke-width="12"/>
-  <circle cx="196" cy="880" r="14" fill="#d7e6db"/>
+  <!-- the run: in from the left along the floor, up into the ready leaf -->
+  <path d="M 196 880 H 800 V 776" stroke="#d7e6db" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- pending nodes: hollow pill, hollow status ring, dim label bar -->
   <g fill="#131612" stroke="#7a877e" stroke-opacity="0.6" stroke-width="8">

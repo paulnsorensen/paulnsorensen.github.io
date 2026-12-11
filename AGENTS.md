@@ -30,14 +30,15 @@ The page crops each image to a 4:3 slot with `object-fit: cover`. A 1 px border 
 
 | Tile | Projects | Slot on screen (CSS px) | Image to make |
 |---|---|---|---|
-| Large | easy-cheese, hallouminate, milknado | 168x126 at 480px wide and more; up to 432x324 on phones | 1440x1080 PNG |
-| Small | skillz-that-grillz, dotfiles | 80x60 at all widths | 320x240 PNG |
+| Large | easy-cheese, hallouminate, skillz-that-grillz | 168x126 at 480px wide and more; up to 432x324 on phones | 1440x1080 PNG |
+| Small | milknado, dotfiles | 80x60 at all widths | 320x240 PNG |
 
 - Keep the important content in the center 90% of the image.
 - For a placeholder image, use a flat `#131612` fill at the same size.
 - Name each file `assets/shots/<project>.png`. The project name is the tile's `.name` text.
 - To render an image, run `node scripts/render-shot.mjs assets/shots/src/<name>.html assets/shots/<name>.png 1440 1080`. The script uses the local Google Chrome in headless mode. The output is byte-identical for the same source.
 - Each image follows one visual pattern: a `›` prompt at the top, a grey diagram, and one gold focal element with an orange glow behind it.
+- A small tile image drops the prompt, because its text limits leave no room for a command. Crop the diagram with the SVG `viewBox`.
 
 ### Text in the image
 
