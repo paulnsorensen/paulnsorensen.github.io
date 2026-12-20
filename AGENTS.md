@@ -8,6 +8,9 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 - `styles/vendor/` holds `@cheeselord/design`. `scripts/sync-design.sh` vendors it at a pinned version. Do not edit files in `styles/vendor/`.
 - `styles/site.css` holds only the styles that are unique to this page.
 - `assets/shots/<name>.png` holds the project tile images. `assets/shots/src/<name>.html` holds the SVG source of each image.
+- `designs/` holds a copy of the Doop canvas frames and components, and `.doop/config.json` links the repository to that canvas. The site does not use these files. See the Doop section below.
+- `DESIGN.md` holds the canvas tokens and style guides. It is generated; its header lists the commands that make it again.
+- `.hallouminate/wiki/` is the project wiki: design decisions, the Doop canvas, and gotchas.
 
 ## Checks
 
@@ -72,3 +75,19 @@ The smallest slot sets the limits. Text must be 11 CSS px tall or more at that s
 - Keep gold away from the image edge. The slot border becomes gold on hover.
 - Use flat terminal or interface crops. Do not use photos or busy gradients, because they become noise at 80x60.
 - The hex values come from the rendered oklch tokens. If `styles/site.css` or the vendored flavor changes a token, measure it again.
+
+<!-- doop:start -->
+## Doop
+
+Designs for this project live on a Doop canvas (`.doop/config.json`). Work on them with the
+`doop` CLI: run `doop guide` once and follow it, then `doop pull`, edit the HTML files,
+`doop push`, and check with `doop screenshot <file>`. `doop wait` blocks until a person leaves
+feedback. `doop help` lists every command.
+<!-- doop:end -->
+
+`doop init` owns the block above. In this repository:
+
+- Run the CLI pinned: `npx -y @doop-design/cli@0.15.0 <command>`.
+- A non-interactive shell cannot use the browser sign-in. Make an agent key at doop.design (Settings → Agent keys), then run `doop login --key <key>`. Never commit the key.
+- After a canvas change to tokens or style guides, make `DESIGN.md` again with the commands in its header.
+- Read `.hallouminate/wiki/design/doop-design-rules.md` before you edit the canvas.
