@@ -8,15 +8,18 @@ confidence: high
 
 The design work for cheeselord.dev lives on a Doop canvas. This repository holds a file copy of every frame and component. The Doop CLI keeps the two in sync.
 
+Since 2026-12-20 this canvas holds only what is native to the site. The Cheese Lord design system moved to its own canvas, "cheeselord-design" (id TSbicD5Eao). See [Cheese Lord design system on Doop](./cheese-lord-design-system.md).
+
 ## Canvas location
 
 The canvas is named "cheeselord.dev". Its id is r-1f-GdP24. Its URL is https://doop.design/c/r-1f-GdP24.
 
-The canvas has three pages:
+The canvas has two pages:
 
-- "Page 1" holds the home frames. The desktop frame id is Zc13-F5CJY. The phone frame id is bDCPT1pYr2.
-- "Components" (page id page-mxisoev0) holds the component main frames.
-- "Design system" (page id 21yRs2hqbj) holds "Components · portal flavor" (frame z6GqtVL9mO) and "Flavors · all 7 themes" (frame Ch3k7H4IZR).
+- "Home" holds the home frames. The desktop frame id is Zc13-F5CJY. The phone frame id is bDCPT1pYr2.
+- "Components" (page id page-mxisoev0) holds the main frames of SiteHeader, Tile and SiteFooter.
+
+The canvas also has the `cheeselord-dev-page` style guide and a copy of the design system tokens.
 
 ## Link file
 
@@ -32,14 +35,14 @@ The file is committed. Everyone works on the same canvas.[^3]
 
 ## File copy
 
-`designs/` holds four frame files:
+`designs/` holds two frame files:
 
 - `home-desktop-1440-pr-10.html` (1440 by 900)
 - `home-phone-390-pr-10.html` (390 by 1832)
-- `components-portal-flavor.html` (1440 by 1645)
-- `flavors-all-7-themes.html` (1440 by 1152)
 
-`designs/components/<name>.{html,css,json}` holds 19 components: aside, button, cellar, cellarrow, cover, eyebrow, flavorband, footer, header, hero, sectionhead, sitefooter, siteheader, status, terminal, tile, wheel, wheelprogress, wheelspinner.
+`designs/components/<name>.{html,css,json}` holds 3 components: siteheader, tile, sitefooter.
+
+When a frame or component is deleted on the canvas, `doop pull` reports it as `gone` and keeps the local files. Remove them with `git rm`.
 
 - The `.html` file is the template.
 - The `.css` file holds its rules.
@@ -109,6 +112,14 @@ The repository has a `.nojekyll` file. GitHub Pages therefore serves these paths
 - `.hallouminate/`
 
 The config holds only the canvas id. The id is not a secret. A reader still needs a Doop account with access to the canvas.
+
+## CI check
+
+`.github/workflows/doop-inspect.yml` runs `node scripts/doop-inspect.mjs` on pull requests, on pushes to main, and once a week. The script lists every frame on the canvas with `doop frames`, runs `doop inspect <frame id> --json` on each, and fails on any problem that `scripts/doop-inspect-allow.json` does not list. It inspects by frame id, so it needs no local pull state.
+
+`doop inspect --fail-on-problems` alone cannot pass this canvas. It flags the deliberate 16px overlap where the burning cheese's flames rise into the headline on the desktop home frame. That overlap is the one allowlist entry.
+
+The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Runs without the secret (pull requests from forks) skip with a notice. On 2026-12-20 the script passed with the allowlist and exited 1 with an empty allowlist.
 
 ## Verification on 2026-12-20
 

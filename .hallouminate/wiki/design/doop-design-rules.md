@@ -7,7 +7,7 @@ confidence: high
 
 # Designing on the Doop canvas
 
-Build the Doop canvas `r-1f-GdP24` in Doop's order: tokens, then components, then screens. Follow the five rules below. They fix the five breaks that the 2026-12-20 review found and repaired.[^1]
+Build the Doop canvases (site `r-1f-GdP24` and design system `TSbicD5Eao`) in Doop's order: tokens, then components, then screens. Follow the five rules below. They fix the five breaks that the 2026-12-20 review found and repaired.[^1]
 
 ## Build order
 
@@ -72,6 +72,8 @@ After every frame create or big edit, run these checks in order:
 2. `inspect_frame`. Read the `problems` list. It reports content past the edge, clipped text and overlaps.
 
 Fit main frames to their content with `update_frame` and `fit_to_content`. Both showcase frames had 0 problems on 2026-12-20.
+
+CI runs `scripts/doop-inspect.mjs` on every frame of the site canvas. A deliberate overlap must go in `scripts/doop-inspect-allow.json` with a reason; any other problem fails the build.
 
 ## Human-only actions
 

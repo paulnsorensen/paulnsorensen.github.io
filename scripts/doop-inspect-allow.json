@@ -1,0 +1,9 @@
+[
+  {
+    "frame": "Home · desktop 1440 (PR #10)",
+    "type": "overlap",
+    "selector": "body > main > div > section:nth-of-type(1) > h1",
+    "other": "body > main > div > section:nth-of-type(1) > div > img",
+    "reason": "The burning cheese's flames rise 16px into the headline box on purpose."
+  }
+]

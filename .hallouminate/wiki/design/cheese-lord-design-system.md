@@ -6,7 +6,7 @@ confidence: high
 ---
 # Cheese Lord design system on Doop
 
-The Doop canvas `r-1f-GdP24` holds a hand port of the Cheese Lord design system. Cheese Lord is the shared visual contract for cheeselord.dev and its projects: easy-cheese, hallouminate, and sliced-bread.
+The Doop canvas "cheeselord-design" (`TSbicD5Eao`, https://doop.design/c/TSbicD5Eao) holds a hand port of the Cheese Lord design system. Until 2026-12-20 the port sat on the site canvas `r-1f-GdP24`; it moved so that the site canvas holds only site-native parts. Cheese Lord is the shared visual contract for cheeselord.dev and its projects: easy-cheese, hallouminate, and sliced-bread.
 
 The live site does not read the Doop canvas. The site uses the npm package copy in `styles/vendor/`.
 
@@ -50,13 +50,22 @@ Full token values for each theme are in `DESIGN.md`. [^2]
 
 ## Components on the canvas
 
-The canvas has 19 components.
+The "cheeselord-design" canvas has 16 components. It also has all 93 tokens, the 6 named themes and the `cheese-lord` style guide.
 
-- System components: Button, Aside, Wheel, WheelProgress, WheelSpinner, Terminal, Header, Footer, CellarRow, Cellar, Hero, Cover.
-- Site components: Eyebrow, Status (formerly StateBadge), SiteHeader, Tile, SiteFooter.
+- System components: Button, Aside, Wheel, WheelProgress, WheelSpinner, Terminal, Header, Footer, CellarRow, Cellar, Hero, Cover, Eyebrow, Status.
 - Showcase components: SectionHead and FlavorBand.
 
-The "Design system" page has two showcase frames:
+The site canvas `r-1f-GdP24` keeps the three site-native components: SiteHeader, Tile and SiteFooter.
+
+## How the canvases share components
+
+Doop workspace libraries (`publish_library`) need a canvas in a Team-plan workspace. On 2026-12-20 the publish was refused, because all of these canvases are personal.
+
+The canvases share components by import instead. `import_component` copies a component, and what it is built from, from another canvas the account can read. The copy has its own main. When the origin changes, the copy shows `library_update_available`, and `sync_component` pulls the change.
+
+The split on 2026-12-20 used this route. The 16 system components were imported into "cheeselord-design", their HTML and CSS were checked byte-identical, and then they were deleted from the site canvas. A component keeps its id when it is copied, and deleting it on one canvas does not touch the copy.
+
+The "Design system" page of the "cheeselord-design" canvas has two showcase frames:
 
 - "Components · portal flavor" shows all components in the portal theme.
 - "Flavors · all 7 themes" shows one FlavorBand for each theme.
@@ -72,7 +81,7 @@ These assets are not in the canvas yet:
 
 Two options are open. Neither is chosen.
 
-- Option (a): Move the components to a separate library canvas. Publish it with `publish_library`. This needs the Doop Team plan and an explicit request.
+- Option (a): Publish "cheeselord-design" as a workspace library with `publish_library`. This needs the canvases moved into a Team-plan workspace. The user asked for it on 2026-12-20, and Doop refused it for that reason.
 - Option (b): Import the GitHub repo `cheeselord-design` with Doop's GitHub import. The repo then becomes the source. Doop builds a style guide from the repo. This replaces the hand port. [^3]
 
 ## Related pages

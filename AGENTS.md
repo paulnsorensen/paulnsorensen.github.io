@@ -8,13 +8,15 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 - `styles/vendor/` holds `@cheeselord/design`. `scripts/sync-design.sh` vendors it at a pinned version. Do not edit files in `styles/vendor/`.
 - `styles/site.css` holds only the styles that are unique to this page.
 - `assets/shots/<name>.png` holds the project tile images. `assets/shots/src/<name>.html` holds the SVG source of each image.
-- `designs/` holds a copy of the Doop canvas frames and components, and `.doop/config.json` links the repository to that canvas. The site does not use these files. See the Doop section below.
-- `DESIGN.md` holds the canvas tokens and style guides. It is generated; its header lists the commands that make it again.
+- `designs/` holds a copy of the frames and components on the site's Doop canvas, and `.doop/config.json` links the repository to that canvas. The site does not use these files. See the Doop section below.
+- `DESIGN.md` holds the site canvas tokens and style guide. It is generated; its header lists the commands that make it again.
+- `scripts/doop-inspect.mjs` runs `doop inspect` on every canvas frame. `scripts/doop-inspect-allow.json` lists the deliberate layout problems it allows, each with a reason.
 - `.hallouminate/wiki/` is the project wiki: design decisions, the Doop canvas, and gotchas.
 
 ## Checks
 
 - Run `bash scripts/sync-design.sh`, then `git status --short`. The status must show no change. CI (`design-sync.yml`) runs the same drift check.
+- Run `node scripts/doop-inspect.mjs`. It must report no open problems. CI (`doop-inspect.yml`) runs it with the `DOOP_API_KEY` secret, and also once a week, because the canvas changes outside Git.
 - Preview: `python3 -m http.server 8421 --bind 127.0.0.1`, then open `http://127.0.0.1:8421/`.
 - Check the page at 1440, 1024, 768, and 390 px wide. The page must not scroll sideways at any width.
 
@@ -91,3 +93,5 @@ feedback. `doop help` lists every command.
 - A non-interactive shell cannot use the browser sign-in. Make an agent key at doop.design (Settings → Agent keys), then run `doop login --key <key>`. Never commit the key.
 - After a canvas change to tokens or style guides, make `DESIGN.md` again with the commands in its header.
 - Read `.hallouminate/wiki/design/doop-design-rules.md` before you edit the canvas.
+- The site canvas holds only what is native to cheeselord.dev: SiteHeader, Tile, SiteFooter, the home frames and the `cheeselord-dev-page` guide. The Cheese Lord design system (tokens, themes, system components, the `cheese-lord` guide and the showcase frames) lives on the "cheeselord-design" canvas, https://doop.design/c/TSbicD5Eao. Copy a system component here with `import_component` and update it with `sync_component`; do not redraw it.
+- Doop workspace libraries (`publish_library`) need the Team plan. These canvases are personal, so they share components by import instead.

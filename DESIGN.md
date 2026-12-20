@@ -4,13 +4,17 @@ This file is the design contract for cheeselord.dev. It comes from the Doop canv
 "cheeselord.dev" (https://doop.design/c/r-1f-GdP24), which `.doop/config.json` links to this
 repository. Do not edit it by hand. Change the canvas, then make this file again.
 
+That canvas holds only what is native to this site: the SiteHeader, Tile and SiteFooter components,
+the home frames, and the page guide below. The Cheese Lord design system (its tokens, themes, system
+components and the `cheese-lord` style guide) lives on the "cheeselord-design" canvas:
+https://doop.design/c/TSbicD5Eao. The tokens below are this canvas's copy of those tokens.
+
 It has the same parts as the canvas's `styleguide.md`: the tokens as tables, the tokens as CSS,
 then each style guide on the canvas. To make it again:
 
 ```sh
 doop tokens pull --format markdown -o tokens.md
 doop tokens pull --format css -o tokens.css
-doop call get_guidelines canvas_id=r-1f-GdP24 name=cheese-lord > guide-cheese-lord.txt
 doop call get_guidelines canvas_id=r-1f-GdP24 name=cheeselord-dev-page > guide-cheeselord-dev-page.txt
 ```
 
@@ -175,200 +179,13 @@ The site itself takes its styles from `styles/vendor/` (`@cheeselord/design`), n
 
 ## Style guides
 
-### Cheese Lord design system
-
-Cheese Lord is the shared visual contract for cheeselord.dev and its projects: easy-cheese, hallouminate and sliced-bread. It looks like a developer tool: dark fields, mono type, one accent. The cheese is in the words, the names, the wheel and the brand art. It is not in textures or surface materials. The rule: when you open a cheeselord site, you know it.
-
-Source: claude.ai design system "Cheese Lord", synced from paulnsorensen/cheeselord-design at 9e8c80f (v0.5.0). Package on the site: `@cheeselord/design`, vendored in `styles/vendor/`.
-
-#### Flavors are themes
-
-Each site is one **flavor**. A flavor has a stage (the field), a material (its ink and neutrals) and an edge (its one accent). Sites change only **colours, names and assets**. Type, layout and components stay the same.
-
-| Doop theme | Field | Accent | Notes |
-| --- | --- | --- | --- |
-| default (portal) | cellar green | aged gold | cheeselord.dev. **Dark only.** This canvas uses the site's ember-yellow accent override (see the saved decision). |
-| `easy-cheese-dark` / `-light` | espresso brown / milk white | caramel | Hero with full WONK. |
-| `hallouminate-dark` / `-light` | neutral charcoal / brine white | ember | Hero with WONK 0 (`Hero wonk="off"`). Sear lines: 2px every 16px. |
-| `sliced-bread-dark` / `-light` | dark rye / flour white | toasted crust | Slice hairlines: 1px every 88px. |
-
-- Switch a frame or a subtree with `data-doop-theme="hallouminate-dark"` (or any theme above).
-- Dark mode changes only the stage. It does not change the material or the edge. Light and dark must look like the same world.
-- Do not write a colour that is not a token of this canvas.
-
-#### Colour
-
-**Use the plain layer for all new work.** It is correct in every theme.
-
-- Page: `--color-bg`. Panels, hovered rows, terminal blocks: `--color-surface`.
-- Text: `--color-text`. Secondary text: `--color-text-muted`.
-- Decorative rules: `--color-border`. Control outlines: `--color-border-strong`.
-- The accent: `--color-accent`. Text on an accent fill: `--color-on-accent`. Accent text on a tint: `--color-accent-high` on `--color-accent-low`.
-- Focus ring: `var(--spacing-focus-width) solid var(--color-focus)` at `outline-offset: var(--spacing-focus-offset)`.
-
-**One accent, one exception.**
-
-- Each flavor has one accent. Links, the tinted hero word, `●`, focus, selection and wheel dots use it. Do not add a second accent.
-- The exception is **gouda wax red**, `--color-wax`. It has two jobs only: the `spoiled` state (danger, errors, destructive actions) and slot 5 of the cheese board. Danger text is `--color-spoiled`, on `bg`, `surface` or `--color-spoiled-low`. Text on a wax fill is `--color-on-wax`.
-
-**The cheese board** is a categorical palette for charts, project tags and identity marks: `--color-cheddar`, `--color-bleu`, `--color-sage`, `--color-lavender`, `--color-board-wax`.
-
-- Use it in this order. Do not skip or change the order.
-- Do not use it for interface parts: text, links, buttons, borders or backgrounds.
-- Write chart labels in `text` or `text-muted`, not in the board colours.
-- For more than five series, put the others in "other".
-
-**Other layers.** `--color-sl-*` is the Starlight mapping: use it only for Starlight documentation pages. `--color-flame` and `--color-glow` are warmth only (glows), never a flat fill. `--color-rind` and `--color-accent-aged` are for the Cover art.
-
-Every text pair has 4.5:1 contrast or more, in every theme. Control outlines and chart marks have 3:1 or more.
-
-#### Type
-
-- One font pair on every site. **IBM Plex Mono** (`--font-mono`) is the identity face: nav, header, eyebrows, labels, listings, portal body, footers. **Fraunces** (`--font-display`) is for the h1 only, one time on each page.
-- Starlight documentation body text uses the system face.
-- Hero: `--text-hero`, down to `--text-hero-min` on narrow screens. Weight `--font-weight-display` (560), line height `--leading-display` (0.95), tracking `--tracking-display` (−0.045em), `font-variation-settings: "SOFT" 0, "WONK" 1` (hallouminate: `"WONK" 0`). You can tint one word in `accent`. It stays upright.
-- Eyebrow: `--text-eyebrow`, uppercase, `text-muted`, after an `accent` `●` (component **Eyebrow**). Section heads: `--text-label`, uppercase, `--tracking-label`.
-- Lede: `--text-lede`, `text-muted`, no wider than `--container-lede`. Header: `--text-brand`. Rows: `--text-row`. Footer: `--text-footer`.
-- Plex Mono ships at weight 400 only. To emphasise mono text, use the colour `accent`. Do not use bold.
-- Self-host the WOFF2 files. Do not load fonts from Google at runtime. Keep the OFL licence files with the fonts.
-
-#### Space and shape
-
-- For new work, use the scale `--spacing-1` to `--spacing-22`. The shell tokens (`--container-wrap`, `--spacing-gutter`, `--spacing-hero-top`, `--spacing-hero-gap`, `--spacing-cellar-top`, `--spacing-footer-top`, `--spacing-header-pad`, `--spacing-row-y`, `--spacing-row-x`, `--spacing-head-y`, `--spacing-row-name`) are the exact values of the portal. Do not change them.
-- Page width: `--container-wrap`, with `--spacing-gutter` or more on each side.
-- Corners: `--radius-square` everywhere. Use hairlines, not rounded cards. Do not use shadows.
-- `--radius-wheel` (50%) is for the wheel only.
-- Breakpoint: one column at `--breakpoint-narrow` (56rem) or less.
-
-#### The wheel and the brand art
-
-- Each page has **one** hero artifact: the dot-matrix **Wheel** or the brand video. Do not use both.
-- The wheel is a disc of round `accent` dots on a 7px grid, with eight holes in `bg` (the Swiss wheel). Below 8rem, use `Wheel size="small"`: three holes. Also: **WheelProgress** (filled dots = done steps, always with the count) and **WheelSpinner** (unknown duration, "aging…").
-- Texture stays faint and regular: the portal's five star dots and the `glow` wash, hallouminate's sear lines, sliced-bread's slice lines. Do not use wax seals, ash lines, rind stamps or marble textures.
-
-##### Brand asset: the Cheese Lord sacrifice
-
-A Swiss wedge full of holes and runes, burning gold on a Norse rune circle, over a green-black field. It is monochrome gold on a background that matches `cellar`, so it sits in the portal without a frame.
-
-- `cheese-lord-sacrifice.mp4`: 5 s loop, 624 × 624, H.264. The cheeselord.dev hero video. Autoplay, muted, looped, inline, with the poster. Under `prefers-reduced-motion`, show the poster instead.
-- `cheese-lord-sacrifice-poster.jpg`: a 624 × 624 still (frame at 4.2 s). Use it for the reduced-motion fallback, social cards (`norse-cheese-lord`), 404 and about pages, and avatars at 128 px or larger.
-- On this canvas: the site's own poster is https://doop.design/a/brDu--iZ5y.jpg. The design system's mp4 and poster files were not copied (see "Not synced").
-
-Rules:
-- It is the brand's **illustration**, not a logo mark. Use it at 128 px and up only. For small sizes use the 🧀 favicon or the `cheeselord.dev` wordmark in `--text-brand` type.
-- Only on dark grounds (`bg` in a dark theme). It has a baked-in near-black background and no alpha: never place it on a light theme or a coloured block.
-- One per page. It counts as that page's one hero artifact.
-- Never recolour it, crop into the wedge, add text over it, or put a frame or shadow around it.
-
-#### States
-
-- The five states have a cheese word and a symbol. Always show both (component **Status**).
-  - `fresh` ○: new. `aging` ◐: in progress. `ripe` ✓: done or ready. `spoiled` ✗: failed or dangerous. `moldy` ~: deprecated.
-- Hover: rows change to `surface`; names and arrows change to `accent`.
-- Selection: `accent` fill with `on-accent` text.
-- Motion: short transitions (0.15 s) only. With `prefers-reduced-motion`, stop all animation and show the static state.
-
-#### Components on this canvas
-
-| Component | Use |
-| --- | --- |
-| Header | System header: `cheeselord.dev / <project>` breadcrumb, bracket nav. |
-| Hero | Eyebrow, the one Fraunces h1, lede, one artifact slot. |
-| Eyebrow | `●` + uppercase muted label. |
-| Cellar, CellarRow | The project list: `~/cellar · N wheels`, name, plain description, arrow. |
-| Wheel, WheelProgress, WheelSpinner | The hero artifact, step progress, waiting. |
-| Terminal | Real CLI output: `$` muted, commands and ✓ accent, ✗ spoiled. |
-| Status | The five states. |
-| Aside | note, caution, spoiled callouts. |
-| Button | primary (one per view), secondary, danger (✗, deletes data only). |
-| Footer | System footer: one accent word, one 🧀, licence and repository link. |
-| Cover | 960 × 320 social and repository card. |
-| SiteHeader, Tile, SiteFooter | cheeselord.dev only (the shelf page). |
-
-#### Voice
-
-**Two registers.**
-
-1. **Technical documentation** (install steps, reference, API, errors, READMEs): write in **ASD-STE100 Simplified Technical English**.
-   - One topic in each sentence. Procedures: 20 words or fewer for each sentence. Descriptions: 25 words or fewer.
-   - Instructions in the imperative: "Install the package." One instruction in each sentence.
-   - Active voice. Approved words, with one meaning for each word.
-   - No puns, cheese words or 🧀 in technical text. Product and command names (`/cheese`, `/cure`) stay as they are.
-2. **Headings and small open-source marketing** (hero lines, taglines, repository descriptions, the footer, empty states): **minimal deadpan dairy** is permitted. One pun at most, then stop. Put the pun in the name and write the description plainly: "hallouminate: grounding CLI."
-
-**For both registers:**
-
-- **No em-dashes.** Use a colon, a comma, a full stop or ` · `.
-- Names and interface text in lowercase. Full sentences in sentence case.
-- Write as "I" for one person's work. Do not write "we".
-- Canonical lines: "The cheese must flow." · "The cellar is open." · "Don't know what to do? Just *cheese* it." · "milk in, wheels out 🧀"
-
-**Glossary.** One meaning for each word.
-
-| Word | Meaning |
-| --- | --- |
-| cellar | the project list |
-| wheel | one project |
-| curds | messages, logs |
-| aging | running, in progress |
-| ripe | done, ready |
-| spoiled | failed, error |
-| moldy | deprecated |
-| board | a group of related things (the cheese-board palette) |
-
-**Where the puns stop.** No puns in error text, security notes, licence text, install commands or data-loss warnings. There, write what happened and what to do.
-
-**Microcopy.**
-
-- Empty list: "The cellar is empty."
-- 404: "This wheel was never made." Then a link: "back to the cellar →"
-- Loading: "aging…"
-- Done: "✓ ripe"
-
-#### Emoji
-
-- 🧀 is the tab title and favicon on every site.
-- The page body has **three emoji at most**, from this set only. Each has one meaning:
-  - 🧀 the brand, a sign-off (footer, last line of CLI output)
-  - 🫕 melting, in progress (a long run in CLI output)
-  - 🥛 raw input (the first step in a pipeline diagram)
-  - 🔪 slicing (sliced-bread only)
-- Permitted in: the footer, empty states, CLI output, changelogs and release notes.
-- Not permitted in: navigation, buttons, headings, list bullets, technical documentation or error text.
-
-#### Social cards
-
-Each flavor has one composition, sized in container units: `fresh-wheel` (easy-cheese), `signal-through-the-melt` (hallouminate), `since-sliced-bread` (sliced-bread), `norse-cheese-lord` (the portal). The poster still of the brand video is correct for `norse-cheese-lord`. Secondary text: `--color-card-dim`. Component **Cover** is the base layout.
-
-#### Token names: source to Doop
-
-| Source (design system / package) | Doop token |
-| --- | --- |
-| `bg`, `surface`, `text`, `text-muted`, `border`, `border-strong` | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-border-strong` |
-| `accent`, `accent-low`, `accent-high`, `on-accent`, `focus` | `--color-accent`, `--color-accent-low`, `--color-accent-high`, `--color-on-accent`, `--color-focus` |
-| `wax`, `spoiled`, `spoiled-low`, `on-wax` | `--color-wax`, `--color-spoiled`, `--color-spoiled-low`, `--color-on-wax` |
-| `cheddar`, `bleu`, `sage`, `lavender`, `board-wax` | `--color-cheddar` … `--color-board-wax` |
-| portal `cellar`, `bone`, `dim`, `gold`, `hairline`, `glow` | `--color-bg`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, `--color-glow` (default theme) |
-| `cl-ink`, `cl-amber`, `cl-rind` | `--color-bg`, `--color-accent`, `--color-rind` |
-| `card-dim` | `--color-card-dim` |
-| `sl-color-black`, `-white`, `-gray-1` … `-gray-6`, `-accent`, `-accent-low`, `-accent-high` | `--color-sl-black`, `--color-sl-white`, `--color-sl-gray-1` … `--color-sl-gray-6`, `--color-sl-accent`, `--color-sl-accent-low`, `--color-sl-accent-high` |
-| `space-1` … `space-22` | `--spacing-1` … `--spacing-22` |
-| `wrap`, `lede-max` | `--container-wrap`, `--container-lede` |
-| `gutter`, `hero-top`, `row-y`, `focus-width`, `focus-offset` | `--spacing-gutter`, `--spacing-hero-top`, `--spacing-row-y`, `--spacing-focus-width`, `--spacing-focus-offset` |
-| `hero`, `hero-min`, `eyebrow`, `label`, `lede`, `brand`, `row`, `footer` | `--text-hero`, `--text-hero-min`, `--text-eyebrow`, `--text-label`, `--text-lede`, `--text-brand`, `--text-row`, `--text-footer` |
-| `square`, `wheel` (radius) | `--radius-square`, `--radius-wheel` |
-| `mono`, `display` | `--font-mono`, `--font-display` |
-
-#### Not synced
-
-- **Brand video files:** `cheese-lord-sacrifice.mp4` and its poster are stored as binary assets in the claude.ai design system. They could not be fetched, so they are not on this canvas. The site's own poster is uploaded instead.
-- **Calculated colours:** the source calculates some colours with relative colour syntax, `light-dark()` and `calc()`. This canvas keeps the results as fixed values. The portal's star-dot gradients are not tokens.
-- **Astro components:** `Header.astro` and `Brand.astro` are Astro. The Doop components copy their markup.
-- **Not in the package yet (v0.5.0):** the plain layer, `wax` and the `spoiled` tokens, the cheese board, the spacing scale, the states, the emoji and voice rules, and the Terminal, Status, Aside, Button and WheelProgress/WheelSpinner components. They are additions of the design system. The package's `AGENTS.md` must change before sites use them. cheeselord.dev vendors v0.4.0.
-
 ### cheeselord.dev page and tile images
 
 Source: `AGENTS.md` in `paulnsorensen/paulnsorensen.github.io`, PR #10 (`design/shelf-redesign`).
+
+#### Design system
+
+This canvas holds only what is native to cheeselord.dev: the SiteHeader, Tile and SiteFooter components, the home frames and this guide. The Cheese Lord design system (tokens, themes, the system components such as Button, Status, Hero, Wheel and Cellar, and the `cheese-lord` style guide) lives on its own canvas, "cheeselord-design": https://doop.design/c/TSbicD5Eao. Read its `cheese-lord` guide before you design here. To use a system component on this canvas, import it from that canvas with `import_component` (it arrives as a copy), and pull later changes with `sync_component`. Do not redraw it. The tokens on this canvas are a copy of that canvas's tokens; change tokens there first, then copy them here.
 
 #### Page layout
 
