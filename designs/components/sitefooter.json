@@ -1,11 +1,11 @@
 {
   "name": "SiteFooter",
-  "description": "Bottom bar: one muted mono line on the left (the sign-off, may end in 🧀), the faint hand signature on the right, hairline above.",
+  "description": "Bottom bar: one muted mono link on the left (paulnsorensen.com), the faint hand signature on the right, hairline above.",
   "props": [
     {
       "name": "line",
       "type": "text",
-      "description": "The sign-off line."
+      "description": "The link text. The link goes to https://paulnsorensen.com."
     }
   ]
 }

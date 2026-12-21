@@ -21,9 +21,9 @@ body { display: flex; flex-direction: column; }
 main { flex: 1; display: flex; overflow-x: clip; }
 footer { margin-block-start: 0; }
 
-/* header: the package's brand, plus one quiet link */
-.top { color: var(--dim); text-decoration: none; }
-.top:hover { color: var(--gold); }
+/* header and footer: one quiet link each */
+.top, .home { color: var(--dim); text-decoration: none; }
+.top:hover, .home:hover { color: var(--gold); }
 
 /* the stage: altar on the left, shelf on the right, filling the viewport.
    Overrides the package's main .wrap grid, which is sized for its own hero. */
