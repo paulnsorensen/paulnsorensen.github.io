@@ -45,38 +45,38 @@
       <a class="tile" href="/easy-cheese">
         <figure class="shot">
           <img src="assets/shots/easy-cheese.png" alt="" onerror="this.parentNode.classList.add('empty')">
-          <span class="ph">easy-cheese.png</span>
+          <span class="ph" aria-hidden="true">easy-cheese.png</span>
         </figure>
-        <span class="about">
+        <div class="about">
           <span class="name">easy-cheese</span>
           <h2>Agent Skills for any coding agent.</h2>
-        </span>
+        </div>
       </a>
       <a class="tile" href="/hallouminate">
         <figure class="shot">
           <img src="assets/shots/hallouminate.png" alt="" onerror="this.parentNode.classList.add('empty')">
-          <span class="ph">hallouminate.png</span>
+          <span class="ph" aria-hidden="true">hallouminate.png</span>
         </figure>
-        <span class="about">
+        <div class="about">
           <span class="name">hallouminate</span>
           <h2>A wiki your agent writes, then searches.</h2>
-        </span>
+        </div>
       </a>
       <a class="tile" href="https://github.com/paulnsorensen/skillz-that-grillz">
         <figure class="shot">
           <img src="assets/shots/skillz-that-grillz.png" alt="" onerror="this.parentNode.classList.add('empty')">
-          <span class="ph">skillz-that-grillz.png</span>
+          <span class="ph" aria-hidden="true">skillz-that-grillz.png</span>
         </figure>
-        <span class="about">
+        <div class="about">
           <span class="name">skillz-that-grillz</span>
           <h2>Audit, improve, and package Agent Skills.</h2>
-        </span>
+        </div>
       </a>
-      <div class="also" aria-label="Also aging">
+      <div class="also" role="group" aria-label="Also aging">
         <a class="tile small" href="https://github.com/paulnsorensen/milknado">
           <figure class="shot">
             <img src="assets/shots/milknado.png" alt="" onerror="this.parentNode.classList.add('empty')">
-            <span class="ph">png</span>
+            <span class="ph" aria-hidden="true">png</span>
           </figure>
           <span class="about">
             <span class="name">milknado</span>
@@ -86,7 +86,7 @@
         <a class="tile small" href="https://github.com/paulnsorensen/dotfiles">
           <figure class="shot">
             <img src="assets/shots/dotfiles.png" alt="" onerror="this.parentNode.classList.add('empty')">
-            <span class="ph">png</span>
+            <span class="ph" aria-hidden="true">png</span>
           </figure>
           <span class="about">
             <span class="name">dotfiles</span>
@@ -102,11 +102,14 @@
   <div class="wrap"><span>milk in, wheels out 🧀</span><img class="signature" src="assets/signature.png" alt="Paul Sorensen" width="871" height="212"></div>
 </footer>
 <script>
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const v = document.querySelector("video");
-    v.removeAttribute("autoplay");
-    v.pause();
+  // Respect reduced motion at load, and follow the setting if it changes later.
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const video = document.querySelector("video");
+  if (motion.matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
   }
+  motion.addEventListener("change", () => (motion.matches ? video.pause() : video.play().catch(() => {})));
 </script>
 </body>
 </html>

@@ -5,7 +5,8 @@
 # Git, so the job also runs on a schedule.
 #
 # It needs the DOOP_API_KEY secret (a Doop agent key). Pull requests from forks
-# do not get secrets, so the job skips there instead of failing.
+# and Dependabot do not get repository secrets, so the job skips there. On every
+# other event a missing key fails the job, so an expired secret cannot pass green.
 name: doop-inspect
 
 on:
@@ -23,8 +24,7 @@ jobs:
   inspect:
     name: canvas frames have no layout problems
     runs-on: ubuntu-latest
-    env:
-      DOOP_API_KEY: ${{ secrets.DOOP_API_KEY }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,9 +32,16 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-      - name: Skip without the Doop key
-        if: env.DOOP_API_KEY == ''
-        run: echo "::notice::DOOP_API_KEY is not available to this run; skipping doop inspect."
+      - name: Skip where secrets are not available
+        if: github.event.pull_request.head.repo.fork == true || github.actor == 'dependabot[bot]'
+        run: echo "::notice::This pull request gets no repository secrets; skipping doop inspect."
       - name: Inspect every frame on the canvas
-        if: env.DOOP_API_KEY != ''
-        run: node scripts/doop-inspect.mjs
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        env:
+          DOOP_API_KEY: ${{ secrets.DOOP_API_KEY }}
+        run: |
+          if [ -z "$DOOP_API_KEY" ]; then
+            echo "::error::The DOOP_API_KEY secret is missing or empty."
+            exit 1
+          fi
+          node scripts/doop-inspect.mjs

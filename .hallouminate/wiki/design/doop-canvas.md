@@ -90,13 +90,13 @@ The CLI saves the key in `~/.config/doop/credentials.json`. That file is outside
 
 Doop's docs say to save the canvas's `styleguide.md` as `DESIGN.md`.[^2] That endpoint returned 401 to the agent key. The problem was reported to Doop as issue UkMo1OrfkWmC.
 
-`DESIGN.md` was built from other parts instead:
+`scripts/build-design.mjs` builds `DESIGN.md` from other parts instead. It runs the pinned CLI:
 
 - `doop tokens pull --format markdown`
 - `doop tokens pull --format css`
-- `doop call get_guidelines canvas_id=r-1f-GdP24 name=<guide>` for the guides `cheese-lord` and `cheeselord-dev-page`
+- `doop call get_guidelines canvas_id=r-1f-GdP24 name=cheeselord-dev-page`
 
-The header of `DESIGN.md` lists these commands. Do not edit `DESIGN.md` by hand. Change the canvas, then run the same commands again.
+Then it joins the parts under a fixed header and demotes the guide's headings two levels. Do not edit `DESIGN.md` by hand. Change the canvas, then run `node scripts/build-design.mjs`. The `cheese-lord` guide is not in this file; it lives on the cheeselord-design canvas.
 
 ## Site boundary
 

@@ -10,12 +10,18 @@ components and the `cheese-lord` style guide) lives on the "cheeselord-design" c
 https://doop.design/c/TSbicD5Eao. The tokens below are this canvas's copy of those tokens.
 
 It has the same parts as the canvas's `styleguide.md`: the tokens as tables, the tokens as CSS,
-then each style guide on the canvas. To make it again:
+then the style guide on the canvas. To make it again, sign in with `doop login --key`, then run:
 
 ```sh
-doop tokens pull --format markdown -o tokens.md
-doop tokens pull --format css -o tokens.css
-doop call get_guidelines canvas_id=r-1f-GdP24 name=cheeselord-dev-page > guide-cheeselord-dev-page.txt
+node scripts/build-design.mjs
+```
+
+The script runs these pinned commands and puts their output together:
+
+```sh
+npx -y @doop-design/cli@0.15.0 tokens pull --format markdown -o tokens.md
+npx -y @doop-design/cli@0.15.0 tokens pull --format css -o tokens.css
+npx -y @doop-design/cli@0.15.0 call get_guidelines canvas_id=r-1f-GdP24 name=cheeselord-dev-page
 ```
 
 The site itself takes its styles from `styles/vendor/` (`@cheeselord/design`), not from this file.

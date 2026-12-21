@@ -99,7 +99,7 @@ main .stage {
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-.tile:hover h2 { color: var(--gold); }
+.tile:is(:hover, :focus-visible) h2 { color: var(--gold); }
 
 /* the screenshot slot: assets/shots/<wheel>.png when it exists, a marked
    panel until then */
@@ -112,7 +112,7 @@ main .stage {
   overflow: hidden;
   transition: border-color 0.15s;
 }
-.tile:hover .shot { border-color: var(--gold); }
+.tile:is(:hover, :focus-visible) .shot { border-color: var(--gold); }
 .shot img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .shot .ph {
   position: absolute; inset: 0;
@@ -144,7 +144,7 @@ main .stage {
 .tile.small .about { gap: 0.2rem; }
 .tile.small .name { font-size: 0.74rem; }
 .tile.small .line { font-size: 0.74rem; line-height: 1.45; color: var(--dim); }
-.tile.small:hover .line { color: var(--bone); }
+.tile.small:is(:hover, :focus-visible) .line { color: var(--bone); }
 .tile.small .shot .ph { font-size: 0.55rem; letter-spacing: 0.12em; }
 
 /* the signature: Herr Von Muellerhoff pre-rendered to an image asset so the
@@ -174,5 +174,4 @@ footer .wrap { align-items: center; }
 @media (max-width: 30rem) {
   .tile { grid-template-columns: 1fr; gap: 0.8rem; }
   .also { grid-template-columns: 1fr; }
-  .tile.small { grid-template-columns: 5rem 1fr; }
 }

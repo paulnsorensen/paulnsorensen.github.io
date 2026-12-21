@@ -26,16 +26,21 @@ function doop(...args) {
 }
 
 const allow = JSON.parse(readFileSync(ALLOW, 'utf8'));
+// Match on the frame id, so a renamed frame keeps its allowed problems.
 const allowed = (frame, p) =>
-  allow.some((a) => a.frame === frame && a.type === p.type && a.selector === p.selector && (a.other ?? null) === (p.other ?? null));
+  allow.some((a) => a.frameId === frame.id && a.type === p.type && a.selector === p.selector && (a.other ?? null) === (p.other ?? null));
 
 const { canvas, frames } = doop('frames');
 console.log(`canvas "${canvas.name}" (${canvas.id}): ${frames.length} frames`);
+if (!frames.length) {
+  console.error('::error::The canvas has no frames to inspect. Check the key and .doop/config.json.');
+  process.exit(1);
+}
 
 let failures = 0;
 for (const frame of frames) {
   const { problems = [] } = doop('inspect', frame.id);
-  const open = problems.filter((p) => !allowed(frame.name, p));
+  const open = problems.filter((p) => !allowed(frame, p));
   const skipped = problems.length - open.length;
   console.log(`${open.length ? 'FAIL' : 'ok  '} ${frame.name}: ${open.length} problems${skipped ? `, ${skipped} allowed` : ''}`);
   for (const p of open) console.log(`     ${p.type} ${p.selector}${p.other ? ` / ${p.other}` : ''}: ${p.detail ?? ''}`);

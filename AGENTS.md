@@ -9,7 +9,7 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 - `styles/site.css` holds only the styles that are unique to this page.
 - `assets/shots/<name>.png` holds the project tile images. `assets/shots/src/<name>.html` holds the SVG source of each image.
 - `designs/` holds a copy of the frames and components on the site's Doop canvas, and `.doop/config.json` links the repository to that canvas. The site does not use these files. See the Doop section below.
-- `DESIGN.md` holds the site canvas tokens and style guide. It is generated; its header lists the commands that make it again.
+- `DESIGN.md` holds the site canvas tokens and style guide. It is generated: `node scripts/build-design.mjs` makes it again from the canvas.
 - `scripts/doop-inspect.mjs` runs `doop inspect` on every canvas frame. `scripts/doop-inspect-allow.json` lists the deliberate layout problems it allows, each with a reason.
 - `.hallouminate/wiki/` is the project wiki: design decisions, the Doop canvas, and gotchas.
 
@@ -41,7 +41,7 @@ The page crops each image to a 4:3 slot with `object-fit: cover`. A 1 px border 
 - Keep the important content in the center 90% of the image.
 - For a placeholder image, use a flat `#131612` fill at the same size.
 - Name each file `assets/shots/<project>.png`. The project name is the tile's `.name` text.
-- To render an image, run `node scripts/render-shot.mjs assets/shots/src/<name>.html assets/shots/<name>.png 1440 1080`. The script uses the local Google Chrome in headless mode. The output is byte-identical for the same source.
+- To render an image, run `node scripts/render-shot.mjs assets/shots/src/<name>.html assets/shots/<name>.png <width> <height>`. Use `1440 1080` for a large tile and `320 240` for a small tile. The script uses the local Google Chrome in headless mode; set `CHROME` to the binary path when Chrome is not at the macOS default path. The output is byte-identical for the same source.
 - Each image follows one visual pattern: a `›` prompt at the top, a grey diagram, and one gold focal element with an orange glow behind it.
 - A small tile image drops the prompt, because its text limits leave no room for a command. Crop the diagram with the SVG `viewBox`.
 
@@ -91,7 +91,7 @@ feedback. `doop help` lists every command.
 
 - Run the CLI pinned: `npx -y @doop-design/cli@0.15.0 <command>`.
 - A non-interactive shell cannot use the browser sign-in. Make an agent key at doop.design (Settings → Agent keys), then run `doop login --key <key>`. Never commit the key.
-- After a canvas change to tokens or style guides, make `DESIGN.md` again with the commands in its header.
+- After a canvas change to tokens or style guides, make `DESIGN.md` again with `node scripts/build-design.mjs`.
 - Read `.hallouminate/wiki/design/doop-design-rules.md` before you edit the canvas.
 - The site canvas holds only what is native to cheeselord.dev: SiteHeader, Tile, SiteFooter, the home frames and the `cheeselord-dev-page` guide. The Cheese Lord design system (tokens, themes, system components, the `cheese-lord` guide and the showcase frames) lives on the "cheeselord-design" canvas, https://doop.design/c/TSbicD5Eao. Copy a system component here with `import_component` and update it with `sync_component`; do not redraw it.
 - Doop workspace libraries (`publish_library`) need the Team plan. These canvases are personal, so they share components by import instead.
