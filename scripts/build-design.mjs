@@ -10,8 +10,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CLI = ['-y', '@doop-design/cli@0.15.0'];
 const GUIDE = 'cheeselord-dev-page';
 const { canvas } = JSON.parse(readFileSync(join(ROOT, '.doop/config.json'), 'utf8'));

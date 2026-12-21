@@ -119,7 +119,7 @@ The config holds only the canvas id. The id is not a secret. A reader still need
 
 `doop inspect --fail-on-problems` alone cannot pass this canvas. It flags the deliberate 16px overlap where the burning cheese's flames rise into the headline on the desktop home frame. That overlap is the one allowlist entry.
 
-The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Runs without the secret (pull requests from forks) skip with a notice. On 2026-12-20 the script passed with the allowlist and exited 1 with an empty allowlist.
+The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Pull requests from forks and runs by `dependabot[bot]` get no repository secrets, so they skip with a notice. Every other run with an empty key fails, so an expired or removed secret cannot pass green. The allowlist matches the frame id, so a renamed frame keeps its allowed overlap. On 2026-12-20 the script passed with the allowlist and exited 1 with an empty allowlist.
 
 ## Verification on 2026-12-20
 

@@ -92,12 +92,12 @@ Run `publish_library` and `update_library_everywhere` only when the human asks. 
 
 ## Read the style guides first
 
-Read these two canvas style guides before you design:
+Read these two style guides before you design:
 
-- `cheese-lord`: the full design system rules. About 14 KB.
-- `cheeselord-dev-page`: page layout and tile images.
+- `cheese-lord`: the full design system rules, about 14 KB. It lives on the cheeselord-design canvas, https://doop.design/c/TSbicD5Eao.
+- `cheeselord-dev-page`: page layout and tile images. It lives on this site's canvas.
 
-Both guides are copied into `DESIGN.md`.
+Only `cheeselord-dev-page` is copied into this repository's `DESIGN.md`.
 
 ## Related pages
 
