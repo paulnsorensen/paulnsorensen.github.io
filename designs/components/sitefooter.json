@@ -1,0 +1,11 @@
+{
+  "name": "SiteFooter",
+  "description": "Bottom bar: one muted mono line on the left (the sign-off, may end in 🧀), the faint hand signature on the right, hairline above.",
+  "props": [
+    {
+      "name": "line",
+      "type": "text",
+      "description": "The sign-off line."
+    }
+  ]
+}

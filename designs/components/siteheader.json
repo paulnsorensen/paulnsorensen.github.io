@@ -1,0 +1,10 @@
+{
+  "name": "SiteHeader",
+  "description": "Top bar of every cheeselord.dev page: the brand (cheeselord + accent .dev) on the left, one quiet muted link on the right, hairline under it. Full frame width.",
+  "props": [
+    {
+      "name": "link",
+      "type": "text"
+    }
+  ]
+}

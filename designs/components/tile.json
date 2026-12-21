@@ -1,0 +1,31 @@
+{
+  "name": "Tile",
+  "description": "One project on the shelf. Wrap each instance in <a href> to the project page or repository. size=lg: 4:3 image slot (up to 10.5rem), accent mono name, Fraunces headline (42 characters or fewer). size=sm: 5rem image slot, name and a muted mono line (44 characters or fewer). Hover turns the slot border and the headline to the accent. Images follow the cheeselord-dev-page guide.",
+  "props": [
+    {
+      "name": "size",
+      "type": "enum",
+      "default": "lg",
+      "options": [
+        "lg",
+        "sm"
+      ],
+      "description": "lg for the three featured projects, sm for the row under them."
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "description": "4:3 tile image: 1440x1080 for lg, 320x240 for sm."
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "description": "Project name, lowercase."
+    },
+    {
+      "name": "line",
+      "type": "text",
+      "description": "lg: headline, 42 characters or fewer. sm: one line, 44 characters or fewer."
+    }
+  ]
+}

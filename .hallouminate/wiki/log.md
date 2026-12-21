@@ -1,0 +1,14 @@
+# Ingest Log
+
+## Log
+
+
+| Date | Source | Decision | Pages |
+| --- | --- | --- | --- |
+| 2026-12-20 | wiki-init bootstrap | created | wiki-conventions.md, log.md, index.md |
+| 2026-12-20 | session: Doop canvas sync and doop CLI link (PR #10) | created | design/doop-canvas.md, design/doop-design-rules.md, design/cheese-lord-design-system.md |
+| 2026-12-20 | /briesearch: Doop repo integration (doop.design docs cli, tokens, handoff, import) | created | research/doop-repo-integration.md |
+
+
+| 2026-12-20 | session: split the Doop canvas; CI doop inspect | updated | design/doop-canvas.md, design/cheese-lord-design-system.md, design/doop-design-rules.md |
+

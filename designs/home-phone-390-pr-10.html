@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><style data-doop-fonts>
+@font-face{font-family:"Fraunces";src:url("https://doop.design/a/zJKHtFEWb6.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("https://doop.design/a/puY9NpuGdV.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+</style>
+<meta charset="utf-8">
+<title>🧀</title>
+<style>
+* { margin: 0; box-sizing: border-box; }
+body { overflow-x: hidden; position: relative; }
+body::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60rem 40rem at 50% -10%, var(--color-glow), transparent 70%); }
+.stage { width: min(var(--container-wrap), 100% - 3rem); margin: 0 auto; display: grid; gap: 2rem; padding-block: 2rem; position: relative; }
+.altar { position: relative; justify-self: center; text-align: center; display: grid; gap: 0.5rem; padding-block: 1rem; }
+.altar::before { content: ""; position: absolute; inset: -10% -20%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 45% 40% at 50% 68%, color-mix(in oklch, var(--color-flame) 24%, transparent), transparent 70%), radial-gradient(ellipse 30% 25% at 50% 72%, color-mix(in oklch, var(--color-accent) 14%, transparent), transparent 70%); }
+.altar h1 em { font-style: normal; background: linear-gradient(180deg, oklch(92% 0.14 95) 0%, var(--color-accent) 55%, var(--color-flame) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ember { -webkit-mask: radial-gradient(ellipse closest-side, #000 60%, transparent 97%); mask: radial-gradient(ellipse closest-side, #000 60%, transparent 97%); filter: drop-shadow(0 0 4rem color-mix(in oklch, var(--color-flame) 30%, transparent)); }
+.shelf > .tile-row + .tile-row { border-top: 1px solid var(--color-border); }
+</style>
+</head>
+<body style="font-family: var(--font-mono); color: var(--color-text); background: var(--color-bg);">
+<doop-use component="SiteHeader" id="woz24n"></doop-use>
+<main>
+<div class="stage">
+  <section class="altar" aria-label="Intro">
+    <h1 style="position: relative; z-index: 1; font-family: var(--font-display); font-weight: var(--font-weight-display); font-variation-settings: 'SOFT' 0, 'WONK' 1; font-size: var(--text-hero-min); line-height: var(--leading-display); letter-spacing: var(--tracking-display); color: var(--color-text);">The <em>cheese</em><br> must flow.</h1>
+    <div style="display: grid; place-items: center; margin-top: -0.5rem;">
+      <img class="ember" src="https://doop.design/a/brDu--iZ5y.jpg" alt="The Cheese Lord: a block of cheese burning atop a runic sigil" style="display: block; width: min(14.4rem, 64%); height: auto;">
+    </div>
+  </section>
+  <section class="shelf" aria-label="Projects" style="display: grid;">
+    <a class="tile-row" href="https://cheeselord.dev/easy-cheese" style="display: block; text-decoration: none; padding-bottom: 1.4rem;"><doop-use component="Tile" id="tp6br3"></doop-use></a>
+    <a class="tile-row" href="https://cheeselord.dev/hallouminate" style="display: block; text-decoration: none; padding-block: 1.4rem;"><doop-use component="Tile" id="0avsdm" image="https://doop.design/a/V5cr_szGZ-.png" line="A wiki your agent writes, then searches." name="hallouminate"></doop-use></a>
+    <a class="tile-row" href="https://github.com/paulnsorensen/skillz-that-grillz" style="display: block; text-decoration: none; padding-block: 1.4rem;"><doop-use component="Tile" id="p17x8b" image="https://doop.design/a/sCdyM0Wf4J.png" line="Audit, improve, and package Agent Skills." name="skillz-that-grillz"></doop-use></a>
+    <div aria-label="Also aging" style="display: grid; gap: 1.1rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--color-border);">
+      <a href="https://github.com/paulnsorensen/milknado" style="display: block; text-decoration: none;"><doop-use component="Tile" id="90gjy6" image="https://doop.design/a/OIXEf4jEye.png" line="Big refactors, one prerequisite at a time." name="milknado" size="sm"></doop-use></a>
+      <a href="https://github.com/paulnsorensen/dotfiles" style="display: block; text-decoration: none;"><doop-use component="Tile" id="j28cnd" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240'%3E%3Crect width='320' height='240' fill='%23131612'/%3E%3C/svg%3E" line="Shell, editor and agent config, versioned." name="dotfiles" size="sm"></doop-use></a>
+    </div>
+  </section>
+</div>
+</main>
+<doop-use component="SiteFooter" id="6fa6kq"></doop-use>
+</body>
+</html>
