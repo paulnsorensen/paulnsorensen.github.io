@@ -15,10 +15,12 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 
 ## Checks
 
-- Run `bash scripts/sync-design.sh`, then `git status --short`. The status must show no change. CI (`design-sync.yml`) runs the same drift check.
-- Run `node scripts/doop-inspect.mjs`. It must report no open problems. CI (`doop-inspect.yml`) runs it with the `DOOP_API_KEY` secret, and also once a week, because the canvas changes outside Git.
-- Preview: `python3 -m http.server 8421 --bind 127.0.0.1`, then open `http://127.0.0.1:8421/`.
-- Check the page at 1440, 1024, 768, and 390 px wide. The page must not scroll sideways at any width.
+- Skip local checks for prose-only changes. Always run mandatory hooks.
+- Run only tests that exercise the changed code. For a bug fix, show the focused test failing before the fix and passing afterward.
+- Leave the full suite and repository-wide checks to CI. Do not run them locally unless explicitly requested. These checks include:
+  - Design drift (`design-sync.yml`): run `bash scripts/sync-design.sh`, then `git status --short`. The sync must introduce no changes.
+  - Canvas inspection (`doop-inspect.yml`): run `node scripts/doop-inspect.mjs`. It must report no open problems. CI uses the `DOOP_API_KEY` secret and also runs weekly because the canvas changes outside Git.
+- For layout changes, preview the page with `python3 -m http.server 8421 --bind 127.0.0.1`, then open `http://127.0.0.1:8421/`. Check for sideways scrolling at 1440, 1024, 768, and 390 px. The page must not scroll sideways at any width.
 
 ## Page layout rules
 
