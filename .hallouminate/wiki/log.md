@@ -17,3 +17,4 @@
 | Date | Source | Decision | Pages |
 | --- | --- | --- | --- |
 | 2027-01-02 | 1280eafebec763a3 | merged | design/doop-canvas.md: Identify the December frames and document the G resize fallback. |
+| 2027-01-02 | session: build the G · Reliquary draft into the homepage | created | design/homepage-scene.md; design/doop-canvas.md: The homepage now follows the G drafts. |

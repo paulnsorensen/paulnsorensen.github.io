@@ -105,7 +105,9 @@ Then it joins the parts under a fixed header and demotes the guide's headings tw
 
 ## Site boundary
 
-The live site does not read `designs/` or `DESIGN.md`. Its styles come from `styles/vendor/`, which holds the `@cheeselord/design` package.
+The live site does not read `designs/` or `DESIGN.md`. Its styles come from `styles/vendor/`, which holds the `@cheeselord/design` package, and from `styles/site.css`.
+
+The homepage is built from the two G · Reliquary drafts. A change on the canvas does not reach the site until someone edits `index.html` and `styles/site.css`. See [Homepage scene](./homepage-scene.md).
 
 ## Public exposure
 

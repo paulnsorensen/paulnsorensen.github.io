@@ -6,8 +6,10 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 
 - `index.html` is the only page.
 - `styles/vendor/` holds `@cheeselord/design`. `scripts/sync-design.sh` vendors it at a pinned version. Do not edit files in `styles/vendor/`.
-- `styles/site.css` holds only the styles that are unique to this page.
-- `assets/shots/<name>.png` holds the project tile images. `assets/shots/src/<name>.html` holds the SVG source of each image.
+- `styles/site.css` holds only the styles that are unique to this page. It also holds the scene's one camera.
+- `assets/wheel.js` draws the fire, the burning cheese and the carved runes, and turns the wheel on hover. `assets/vault.js` paints the chamber walls once for each page size. Both read the camera from `styles/site.css`.
+- `assets/wheel-*.webp` and `assets/rune-*.webp` are the ring, the cheese and the runes as rendered artwork. `assets/pyre-flames.webp` is the flame film and `assets/pyre-room.webp` is the floor stone. `assets/pyre.html` is an earlier standalone preview. The homepage does not link to it.
+- `assets/shots/<name>.png` holds the project tile images. `assets/shots/src/<name>.html` holds the SVG source of each image. The homepage no longer shows these images.
 - `designs/` holds a copy of the frames and components on the site's Doop canvas, and `.doop/config.json` links the repository to that canvas. The site does not use these files. See the Doop section below.
 - `DESIGN.md` holds the site canvas tokens and style guide. It is generated: `node scripts/build-design.mjs` makes it again from the canvas.
 - `scripts/doop-inspect.mjs` runs `doop inspect` on every canvas frame. `scripts/doop-inspect-allow.json` lists the deliberate layout problems it allows, each with a reason.
@@ -21,17 +23,22 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
   - Design drift (`design-sync.yml`): run `bash scripts/sync-design.sh`, then `git status --short`. The sync must introduce no changes.
   - Canvas inspection (`doop-inspect.yml`): run `node scripts/doop-inspect.mjs`. It must report no open problems. CI uses the `DOOP_API_KEY` secret and also runs weekly because the canvas changes outside Git.
 - For layout changes, preview the page with `python3 -m http.server 8421 --bind 127.0.0.1`, then open `http://127.0.0.1:8421/`. Check for sideways scrolling at 1440, 1024, 768, and 390 px. The page must not scroll sideways at any width.
+- Check layout changes in Safari or WebKit too. Chrome hid a bug that moved the headline to the left edge in Safari.
 
 ## Page layout rules
 
-- Wide (over 56rem): the altar (headline and burning cheese) is on the left. The shelf (project tiles) is on the right.
-- The burning cheese is centered under the headline. The `<br>` in the `h1` sets the headline width.
-- The altar and the shelf are centered vertically between the header and the footer.
-- Narrow (56rem or less): one column. The altar is above the shelf.
+- The page is one scene: a burning cheese in the center of a stone ring, with one rune on the ring for each project.
+- `--tilt`, `--lens`, `--reach` and `--seat` in `styles/site.css` are the camera. Change the scene through them. Do not move or skew a rune, a label or the ring by hand.
+- The foot of the cheese sits at the middle of the visible ring, not at the ring's projected center.
+- The front rune is the most important project. Type and runes get smaller toward the back.
+- Labels stay upright and inside the page at every width and during a turn.
+- Wide (over 56rem): the headline sits in the header bar and the motto sits in the footer bar.
+- Narrow (56rem or less): the camera is steeper, the ring is wider, and thin stems connect the two side labels to their runes. At 40rem or less, all five labels have stems, and the headline and the motto move into the scene.
+- Keep the fallbacks: a rendered loop without WebGL, and a still cheese for reduced motion, data saving and no JavaScript.
 
 ## Project tile images
 
-The page crops each image to a 4:3 slot with `object-fit: cover`. A 1 px border sits on the slot edge. If an image is missing, the slot shows a dotted placeholder.
+The homepage does not show these images now. These rules apply to the Tile component and the home frames on the Doop canvas, and to any page that uses the tiles again. A tile crops each image to a 4:3 slot with `object-fit: cover`. A 1 px border sits on the slot edge.
 
 ### Sizes
 
@@ -60,7 +67,7 @@ The smallest slot sets the limits. Text must be 11 CSS px tall or more at that s
 
 | Text | Limit |
 |---|---|
-| Large tile headline (`h2`) | 42 characters |
+| Large tile headline (`.line`) | 42 characters |
 | Small tile line (`.line`) | 44 characters |
 
 ### Colors
