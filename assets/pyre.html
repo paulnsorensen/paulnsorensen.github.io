@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The burning cheese · cheeselord.dev</title>
+<style>
+  /* Isolated background from the Rune circle prototype. No links or floor markings. */
+  body {
+    --stone: url("pyre-room.webp");
+    --flame: oklch(66% 0.17 60);
+    --cellar: oklch(16.9% 0.007 156);
+    margin: 0;
+    min-height: 100svh;
+    isolation: isolate;
+    position: relative;
+    background: var(--cellar);
+  }
+  .plate {
+    position: absolute;
+    inset: 50% 0 auto;
+    z-index: -1;
+    transform: translateY(-50%);
+    height: min(100%, 66.6667vw, 60rem);
+    display: grid;
+    place-items: center;
+    grid-template-rows: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--stone) center / min(100%, 90rem) auto no-repeat;
+    mask-image: linear-gradient(transparent, var(--cellar) 12% 66%, transparent 94%);
+  }
+  .pyre {
+    position: relative;
+    bottom: 8%;
+    height: 51%;
+    aspect-ratio: 264 / 256;
+  }
+  .pyre::before {
+    content: "";
+    position: absolute;
+    inset: -24% -37% -16%;
+    background:
+      radial-gradient(ellipse 40% 10% at 50% 83%, color-mix(in oklch, var(--flame) 27%, transparent), transparent),
+      radial-gradient(ellipse 34% 29% at 53% 39%, color-mix(in oklch, var(--flame) 32%, transparent), transparent),
+      radial-gradient(ellipse 48% 38% at 52% 56%, color-mix(in oklch, var(--flame) 14%, transparent), transparent);
+  }
+  .still { background: url("pyre-ember.webp") center / 100% 100% no-repeat; }
+  .still, .fire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .95;
+    mask-image: linear-gradient(187deg, var(--cellar) 70%, color-mix(in oklch, var(--cellar) 80%, transparent) 85%, transparent 87.3%);
+  }
+  /* Follow the seven-degree slope of the wedge into the stone. */
+  .pyre::after {
+    content: "";
+    position: absolute;
+    inset: 88% 9% 4%;
+    transform: skewY(7deg);
+    background: var(--stone) 50% 74% / 275% auto;
+    mix-blend-mode: hard-light;
+    opacity: .73;
+    mask-image: linear-gradient(transparent, var(--cellar) 48%, transparent),
+                linear-gradient(90deg, transparent, var(--cellar) 7% 93%, transparent);
+    mask-composite: intersect;
+  }
+  .reflection {
+    position: absolute;
+    z-index: -1;
+    inset: 87% -22% auto;
+    width: 144%;
+    height: 47%;
+    transform: skewY(5deg) scaleY(-1);
+    mix-blend-mode: overlay;
+    opacity: .72;
+    mask-image: radial-gradient(ellipse 50% 92% at 50% 96%, var(--cellar) 10%, transparent);
+  }
+  .fire[hidden] + .reflection { display: none; }
+  .motion {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border: none;
+    padding: 1rem;
+    background: var(--cellar);
+    color: oklch(91% 0.021 156);
+    font: .875rem monospace;
+    cursor: pointer;
+  }
+  .motion:is(:hover, :focus-visible) { color: oklch(83% 0.155 88); }
+  @media (min-width: 90.01rem) {
+    .plate {
+      width: 90rem;
+      margin: auto;
+      mask-image: linear-gradient(transparent, var(--cellar) 18% 78%, transparent),
+                  linear-gradient(90deg, transparent, var(--cellar) 12% 88%, transparent);
+      mask-composite: intersect;
+    }
+  }
+  @media (max-width: 56rem) {
+    .plate {
+      top: calc(50% - 2rem);
+      height: 38.5rem;
+      background-size: auto 100%;
+      mask-image: linear-gradient(transparent, var(--cellar) 18% 64%, transparent 85%);
+    }
+    .pyre { height: min(50%, 16rem); }
+  }
+  @media (max-width: 40rem) {
+    .plate {
+      top: calc(47% - 1rem);
+      height: min(118.667vw, 38.5rem);
+      transform: translateY(-47%);
+      mask-image: linear-gradient(transparent, var(--cellar) 18%, var(--cellar) calc(50% + 4rem), transparent calc(50% + 8.5rem));
+    }
+  }
+</style>
+</head>
+<body>
+<div class="plate" role="img" aria-label="A burning wedge of cheese lights the stone floor of a dark chamber.">
+  <div class="pyre">
+    <div class="still"></div>
+    <canvas class="fire" width="264" height="256" data-frames="pyre-flames.webp" hidden></canvas>
+    <canvas class="reflection" width="16" height="8"></canvas>
+  </div>
+</div>
+<button class="motion" type="button" hidden>Pause flames</button>
+<script>
+(() => {
+  const canvas = document.querySelector(".fire");
+  const control = document.querySelector(".motion");
+  if (!canvas || !control || navigator.connection?.saveData) return;
+  const still = canvas.previousElementSibling;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const light = canvas.nextElementSibling;
+  const reflection = light.getContext("2d");
+  if (reflection) reflection.globalCompositeOperation = "copy";
+
+  // The site's five-second loop, without its floor sigil: 11 × 11 cells at 24 fps.
+  const film = new Image();
+  film.fetchPriority = "low";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = !("IntersectionObserver" in window);
+  const {width, height} = canvas;
+  let ready = false, paused = false, request, last, elapsed = 0, current = -1;
+  function play(now) {
+    elapsed += now - last;
+    last = now;
+    const frame = Math.floor(elapsed * 24 / 1000) % 121;
+    if (frame !== current) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(film, (frame % 11) * width, Math.floor(frame / 11) * height,
+        width, height, 0, 0, width, height);
+      // Spread the light from the lower face across the stone, not the entire frame.
+      reflection?.drawImage(canvas, 0, height / 2, width, height / 2, 0, 0, light.width, light.height);
+      current = frame;
+    }
+    request = requestAnimationFrame(play);
+  }
+  function sync() {
+    cancelAnimationFrame(request);
+    const active = inView && !document.hidden && !reduced.matches;
+    if (active && !film.src) film.src = canvas.dataset.frames;
+    still.hidden = ready && !reduced.matches;
+    canvas.hidden = control.hidden = !still.hidden;
+    const label = paused ? "Play flames" : "Pause flames";
+    control.textContent = label;
+    if (active && ready && !paused) {
+      last = performance.now();
+      play(last);
+    }
+  }
+  film.onload = async () => {
+    try { await film.decode(); } catch { return; } // Leave the still in place.
+    ready = film.naturalWidth === width * 11 && film.naturalHeight === height * 11;
+    sync();
+  };
+  if (!inView) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(canvas.parentElement);
+  }
+  control.addEventListener("click", () => { paused = !paused; sync(); });
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", sync);
+  sync();
+})();
+</script>
+</body>
+</html>

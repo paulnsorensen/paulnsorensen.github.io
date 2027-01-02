@@ -6,7 +6,7 @@ confidence: high
 ---
 # Doop canvas
 
-The design work for cheeselord.dev lives on a Doop canvas. This repository holds a file copy of every frame and component. The Doop CLI keeps the two in sync.
+The design work for cheeselord.dev lives on a Doop canvas. This repository holds copies of selected frames and the site components. The Doop CLI keeps the two in sync.
 
 Since 2026-12-20 this canvas holds only what is native to the site. The Cheese Lord design system moved to its own canvas, "cheeselord-design" (id TSbicD5Eao). See [Cheese Lord design system on Doop](./cheese-lord-design-system.md).
 
@@ -14,9 +14,10 @@ Since 2026-12-20 this canvas holds only what is native to the site. The Cheese L
 
 The canvas is named "cheeselord.dev". Its id is r-1f-GdP24. Its URL is https://doop.design/c/r-1f-GdP24.
 
-The canvas has two pages:
+These pages hold the designs in this repository:
 
 - "Home" holds the home frames. The desktop frame id is Zc13-F5CJY. The phone frame id is bDCPT1pYr2.
+- "Home · explorations" holds the G · Reliquary drafts. The desktop frame id is FuAE6MyqJg. The phone frame id is Kw5pnz3JSY.[^4]
 - "Components" (page id page-mxisoev0) holds the main frames of SiteHeader, Tile and SiteFooter.
 
 The canvas also has the `cheeselord-dev-page` style guide and a copy of the design system tokens.
@@ -35,10 +36,14 @@ The file is committed. Everyone works on the same canvas.[^3]
 
 ## File copy
 
-`designs/` holds two frame files:
+`designs/` holds four frame files:
 
 - `home-desktop-1440-pr-10.html` (1440 by 900)
 - `home-phone-390-pr-10.html` (390 by 1832)
+- `g-reliquary-desktop-1440.html` (1440 by 900)
+- `g-reliquary-phone-390.html` (390 by 880)
+
+In both G drafts, align the foot of the cheese with the midpoint between the near and far edges of the ring. Perspective moves this point below the projected center of the floor. The foot sits 82.977% down the cheese image, not halfway down the flames.[^4]
 
 `designs/components/<name>.{html,css,json}` holds 3 components: siteheader, tile, sitefooter.
 
@@ -123,8 +128,13 @@ The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Pull r
 
 ## Verification on 2026-12-20
 
-- `doop diff` reported "no differences from the canvas" for all four frame files.
+- `doop diff` found no differences for the four frames in `designs/` at commit `98138c6`: `home-desktop-1440-pr-10.html`, `home-phone-390-pr-10.html`, `components-portal-flavor.html` and `flavors-all-7-themes.html`.
 - `doop screenshot designs/flavors-all-7-themes.html` rendered all 7 themes correctly.
+
+## Verification on 2027-01-02
+
+- Both G drafts matched the canvas. Doop reported no layout problems in either draft.
+- WebGL can fail to allocate the rune buffer on a later resize, even when it worked at startup. Both the window resize handler and the resize observer must remove the failed layer and restore the five rune images. In Chrome, both drafts kept all five links visible after this failure.[^5]
 
 ## Related pages
 
@@ -134,5 +144,7 @@ The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Pull r
 [^1]: https://doop.design/docs/cli (fetched 2026-12-20)
 [^2]: https://doop.design/docs/tokens (fetched 2026-12-20)
 [^3]: `.doop/config.json`
+[^4]: `designs/g-reliquary-desktop-1440.html:105-114` and `designs/g-reliquary-phone-390.html:105-114`. Doop frames FuAE6MyqJg and Kw5pnz3JSY, checked 2027-01-02.
+[^5]: `designs/g-reliquary-desktop-1440.html:1511-1535` and `designs/g-reliquary-phone-390.html:1511-1535`.
 
-_Source: doop CLI 0.15.0 run on 2026-12-20, Doop docs, and the canvas · Updated: 2026-12-20 · Supersedes: none_
+_Source: Doop CLI 0.15.0, Doop docs, and the canvas · Updated: 2027-01-02 · Supersedes: none_
