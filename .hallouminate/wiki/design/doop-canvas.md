@@ -128,8 +128,13 @@ The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Pull r
 
 ## Verification on 2026-12-20
 
-- `doop diff` reported "no differences from the canvas" for all four frame files.
+- `doop diff` found no differences for the four frames in `designs/` at commit `98138c6`: `home-desktop-1440-pr-10.html`, `home-phone-390-pr-10.html`, `components-portal-flavor.html` and `flavors-all-7-themes.html`.
 - `doop screenshot designs/flavors-all-7-themes.html` rendered all 7 themes correctly.
+
+## Verification on 2027-01-02
+
+- Both G drafts matched the canvas. Doop reported no layout problems in either draft.
+- WebGL can fail to allocate the rune buffer on a later resize, even when it worked at startup. Both the window resize handler and the resize observer must remove the failed layer and restore the five rune images. In Chrome, both drafts kept all five links visible after this failure.[^5]
 
 ## Related pages
 
@@ -140,5 +145,6 @@ The job needs the `DOOP_API_KEY` Actions secret, a separate CI agent key. Pull r
 [^2]: https://doop.design/docs/tokens (fetched 2026-12-20)
 [^3]: `.doop/config.json`
 [^4]: `designs/g-reliquary-desktop-1440.html:105-114` and `designs/g-reliquary-phone-390.html:105-114`. Doop frames FuAE6MyqJg and Kw5pnz3JSY, checked 2027-01-02.
+[^5]: `designs/g-reliquary-desktop-1440.html:1511-1535` and `designs/g-reliquary-phone-390.html:1511-1535`.
 
 _Source: Doop CLI 0.15.0, Doop docs, and the canvas · Updated: 2027-01-02 · Supersedes: none_

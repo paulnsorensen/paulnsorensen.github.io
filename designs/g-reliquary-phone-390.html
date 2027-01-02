@@ -1508,11 +1508,14 @@ void main(){
       gl.enable(gl.DEPTH_TEST);
     }
 
-    const observer = new ResizeObserver(resize);
+    function onResize() {
+      try { resize(); } catch { fallback(); }
+    }
+    const observer = new ResizeObserver(onResize);
     function fallback() {
       renderLight = cast;
       observer.disconnect();
-      window.removeEventListener("resize",resize);
+      window.removeEventListener("resize",onResize);
 
       floor.classList.remove("lit");
       layer.remove();
@@ -1525,7 +1528,7 @@ void main(){
       resize();
       if (!Number.isFinite(number(floor,"--tilt")) || points.some(p => !p.every(Number.isFinite)) || gl.getError() !== gl.NO_ERROR) return fallback();
       observer.observe(floor);
-      window.addEventListener("resize",resize);
+      window.addEventListener("resize",onResize);
 
       renderLight = draw;
       draw();
