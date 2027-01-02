@@ -12,3 +12,4 @@
 
 | 2026-12-20 | session: split the Doop canvas; CI doop inspect | updated | design/doop-canvas.md, design/cheese-lord-design-system.md, design/doop-design-rules.md |
 
+| 2027-01-02 | 6eec70918a42475d | merged | design/doop-canvas.md: Add the two G · Reliquary drafts and explain how to center the cheese. |
