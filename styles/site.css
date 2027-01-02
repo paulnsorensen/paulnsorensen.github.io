@@ -309,8 +309,10 @@ h1 {
   opacity: var(--pulse, var(--aim, 0));
 }
 .project:is(:hover, :focus-visible, :active) .rune { --aim: 1; }
-/* .lit: WebGL draws the runes. .cast: it cannot, so the artwork follows the fire. */
+/* .lit: WebGL draws the runes. .cast: it cannot, so the artwork follows the fire.
+   Only one of the two shows. */
 .lit .rune img { opacity: 0; }
+.cast .firelight { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .cast .rune img { filter: brightness(calc(0.84 + 0.86 * var(--heat, 0) + 0.85 * var(--pulse, 0))); }
   .cast .rune::after { opacity: calc(0.06 + 0.48 * var(--heat, 0) + var(--pulse, 0)); }

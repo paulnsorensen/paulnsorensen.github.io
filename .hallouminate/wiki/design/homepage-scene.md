@@ -35,6 +35,8 @@ The rendered loop is 2.2 MB. The page loads it only when WebGL is not available 
 
 Reduced motion hides the rune layer with `visibility`, not with `display: none`. `wheel.js` measures the layer on each resize. With no box, the layer shrank to 100 by 60 pixels, and the runes stayed invisible when motion came back.[^4] The G drafts still have this bug as of 2027-01-02.
 
+The rune layer and the rune images never show at the same time. `draw()` in `wheel.js` sets `.lit` only when it has a film frame to paint with, and `.cast` in all other cases.[^5] When the cheese loses WebGL, the page changes to the rendered loop and has no frame until the loop loads. The images fill that gap.
+
 ## Safari centering
 
 Safari puts an absolutely positioned grid child at the left edge when only `place-items` centers it. Chrome centers it. The headline and the motto use `inset-inline: 0` with `margin-inline: auto`, which works in both.[^3] The G drafts on the canvas still have this bug as of 2027-01-02.
@@ -52,6 +54,7 @@ Safari puts an absolutely positioned grid child at the left edge when only `plac
 [^1]: `styles/site.css:84-116`
 [^2]: `styles/site.css:183-195`
 [^3]: `styles/site.css:34-40`
-[^4]: `styles/site.css:467-473` and `assets/wheel.js:923-928`
+[^4]: `styles/site.css:469-475` and `assets/wheel.js:923-928`
+[^5]: `assets/wheel.js:963-968` and `styles/site.css:312-315`
 
 _Source: the Cellar homepage build, checked in Chrome and in Playwright WebKit 27.2 · Updated: 2027-01-02 · Supersedes: none_

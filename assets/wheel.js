@@ -961,7 +961,11 @@ void main(){
     }
 
     function draw() {
-      if (current < 0 || reduced.matches || gl.isContextLost()) return;
+      // No film frame means no light to paint with, so show the artwork instead.
+      const painting = current >= 0 && !gl.isContextLost();
+      floor.classList.toggle("lit", painting);
+      floor.classList.toggle("cast", !painting);
+      if (!painting || reduced.matches) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER,sheet);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform3fv(energy,power[current]);
@@ -1022,7 +1026,6 @@ void main(){
 
       renderLight = draw;
       draw();
-      floor.classList.replace("cast","lit");
     } catch { fallback(); }
   }
 })();

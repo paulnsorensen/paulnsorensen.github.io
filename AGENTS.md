@@ -33,7 +33,7 @@ This repository is the static homepage for cheeselord.dev. It has no build step.
 - The front rune is the most important project. Type and runes get smaller toward the back.
 - Labels stay upright and inside the page at every width and during a turn.
 - Wide (over 56rem): the headline sits in the header bar and the motto sits in the footer bar.
-- Narrow (56rem or less): the camera is steeper, the ring is wider, and thin stems connect the labels to their runes. At 40rem or less, the headline and the motto move into the scene.
+- Narrow (56rem or less): the camera is steeper, the ring is wider, and thin stems connect the two side labels to their runes. At 40rem or less, all five labels have stems, and the headline and the motto move into the scene.
 - Keep the fallbacks: a rendered loop without WebGL, and a still cheese for reduced motion, data saving and no JavaScript.
 
 ## Project tile images
